@@ -1,0 +1,9 @@
+streamlit
+PyPDF2
+pdfplumber
+textstat
+spacy
+scikit-learn
+sentence-transformers
+pandas
+sqlalchemy
