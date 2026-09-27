@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup - Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">AI Resume Analyzer</div>
+        <div class="nav-links">
+            <a href="/?page=home">Home</a>
+            <a href="/?page=login">Login</a>
+            <a href="/?page=signup">Signup</a>
+            <a href="/?page=forgot">Forgot Password</a>
+            <a href="/?page=dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Signup Container -->
+    <div class="container">
+        <h1>📝 Signup</h1>
+        <p class="subtitle">Create your account to start analyzing resumes.</p>
+        {% if error %}
+        <p class="form-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" class="form-card">
+            <label>Name:</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <button type="submit">Signup</button>
+        </form>
+
+        <!-- Login Link -->
+        <p class="switch-link">
+            Already have an account? 
+            <a href="/?page=login">Login here</a>
+        </p>
+    </div>
+</body>
+</html>

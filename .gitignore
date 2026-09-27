@@ -1,0 +1,13 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Local environment
+.venv/
+venv/
+
+# Local application data
+sql/*.db
+
+# Local tooling files
+.vscode/

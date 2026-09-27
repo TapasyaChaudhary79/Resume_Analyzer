@@ -4,5 +4,6 @@ CREATE TABLE analysis (
     job_desc TEXT,
     semantic_score REAL,
     keyword_score REAL,
-    readability REAL
+    readability REAL,
+    account_email TEXT
 );

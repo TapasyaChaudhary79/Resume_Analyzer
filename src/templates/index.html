@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-Powered Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">AI Resume Analyzer</div>
+        <div class="nav-links">
+            <a href="/?page=home">Home</a>
+            <a href="/?page=login">Login</a>
+            <a href="/?page=signup">Signup</a>
+            <a href="/?page=forgot">Forgot Password</a>
+            <a href="/?page=dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="page-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <span class="eyebrow">AI-powered hiring intelligence</span>
+                <h1>Match talent to jobs with smarter hiring signals.</h1>
+                <p>Upload a resume and compare it against a role to identify skills gaps, keyword coverage, and resume fit in seconds.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="mini-card">
+                    <span>Resume fit</span>
+                    <strong>AI score</strong>
+                </div>
+                <div class="mini-card">
+                    <span>Skills match</span>
+                    <strong>Keyword scan</strong>
+                </div>
+                <div class="mini-card">
+                    <span>Readability</span>
+                    <strong>Clarity check</strong>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <form method="POST" enctype="multipart/form-data" class="form-card">
+                <div class="form-heading">
+                    <h2>Analyze a resume</h2>
+                    <span class="status-dot">Live</span>
+                </div>
+
+                <label>📄 Upload Resume (PDF)</label>
+                <input type="file" name="resume" accept=".pdf" required>
+
+                <label>📝 Paste Job Description</label>
+                <textarea name="jd" rows="6" placeholder="Paste the job description here..." required></textarea>
+
+                <button type="submit">Analyze Resume</button>
+            </form>
+
+            {% if results %}
+            <div class="results-card">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <span class="status-badge">Updated</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric-box">
+                        <label>Semantic Match</label>
+                        <strong>{{ results.semantic_score }}%</strong>
+                    </div>
+                    <div class="metric-box">
+                        <label>Keyword Coverage</label>
+                        <strong>{{ results.keyword_score }}%</strong>
+                    </div>
+                    <div class="metric-box">
+                        <label>Readability</label>
+                        <strong>{{ results.readability }}</strong>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

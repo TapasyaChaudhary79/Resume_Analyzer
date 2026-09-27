@@ -1,6 +1,9 @@
 streamlit
+Flask
 PyPDF2
 pdfplumber
+pytesseract
+Pillow
 textstat
 spacy
 scikit-learn

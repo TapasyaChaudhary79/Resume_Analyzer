@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analyzer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">AI Resume Analyzer</div>
+        <div class="nav-links">
+            <a href="/?page=home">Home</a>
+            <a href="/?page=login">Login</a>
+            <a href="/?page=signup">Signup</a>
+            <a href="/?page=forgot">Forgot Password</a>
+            <a href="/?page=dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Recruiter Insights Dashboard 📊</h1>
+        {% if powerbi_embed_url %}
+        <p class="subtitle">Power BI report</p>
+        <section class="powerbi-embed" aria-label="Power BI dashboard">
+            <iframe src="{{ powerbi_embed_url }}" title="Power BI resume analysis dashboard" allowfullscreen></iframe>
+        </section>
+        {% else %}
+        <p class="subtitle">Power BI is not configured; showing resume analysis results.</p>
+        {% if account_email %}
+        <p class="account-context">Showing records for {{ account_email }}</p>
+        {% else %}
+        <p class="account-context">Log in to view your account's analysis records.</p>
+        {% endif %}
+
+        {% if latest_result %}
+        <section class="card latest-result-card">
+            <h2>Latest Search Result</h2>
+            <div class="latest-grid">
+                <div class="latest-metric">
+                    <span>Semantic Match</span>
+                    <strong>{{ latest_result.semantic_score }}%</strong>
+                </div>
+                <div class="latest-metric">
+                    <span>Keyword Coverage</span>
+                    <strong>{{ latest_result.keyword_score }}%</strong>
+                </div>
+                <div class="latest-metric">
+                    <span>Readability</span>
+                    <strong>{{ latest_result.readability }}</strong>
+                </div>
+            </div>
+            <p class="job-preview"><strong>Job Description:</strong> {{ latest_result.job_desc }}</p>
+        </section>
+        {% endif %}
+
+        <!-- Resume Analysis Table -->
+        <section class="card">
+            <h2>Analysis Records</h2>
+            <div class="table-wrapper">
+                {{ tables|safe }}
+            </div>
+        </section>
+
+        <!-- Missing Skills Chart -->
+        <section class="card">
+            <h2>Skills Missing From Job Requirements</h2>
+            {% if missing %}
+            <div class="skills-chart-wrapper">
+                <canvas id="skillsChart" data-missing='{{ missing|tojson }}'></canvas>
+            </div>
+            {% elif required_skill_count %}
+            <p>No gaps found. The analyzed resumes cover the tracked skills required by these job descriptions.</p>
+            {% elif has_analysis %}
+            <p>No tracked skills were recognized in the saved job descriptions. Include specific requirements or a role such as web developer to compare related skills.</p>
+            {% else %}
+            <p>Analyze a resume against a job description to see its missing required skills.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+    </div>
+
+    {% if not powerbi_embed_url %}
+    <script src="{{ url_for('static', filename='chart.js') }}"></script>
+    {% endif %}
+</body>
+</html>
